@@ -30,7 +30,7 @@ public class FrmFnController {
         this.frmFnService = frmFnService;
     }
 
-    @GetMapping("/selectFnList")
+    @GetMapping("/functions")
     public ResponseEntity<HashMap<String, Object>> selectFnList(HttpServletRequest request) {
 
         HashMap<String, Object> result = new HashMap<>();
@@ -46,10 +46,11 @@ public class FrmFnController {
     }
 
 
-    @PostMapping("/selectFnInfo")
+    @GetMapping("/functions/{fnNo}")
     public ResponseEntity<HashMap<String, Object>> selectGAInfo(HttpServletRequest request
                                                                 , HttpServletResponse response
-                                                                , @RequestBody HashMap<String, Object> param
+                                                                , @PathVariable Long fnNo
+//                                                                , @RequestBody FrmFnInfoDTO frmFnInfoDTO
                                                                 , HttpSession session
 
     ) {
@@ -59,10 +60,10 @@ public class FrmFnController {
         //DTO
         FrmFnInfoDTO frmInfoDTO = new FrmFnInfoDTO();
 
-        Number num = (Number) param.get("fnNo");
+        //Number num = (Number) param.get("fnNo");
 
-        frmInfoDTO.setFnNo( num.longValue() );
-        frmInfoDTO.setFnNm((String) param.get("fnNm"));
+        frmInfoDTO.setFnNo( fnNo );
+        //frmFnInfoDTO.setFnNm( (String) param.get("fnNm") );
 
         //CookieUtil
         CookieUtil cookieUtil = new CookieUtil(request, response);
@@ -76,7 +77,7 @@ public class FrmFnController {
     }
 
     //
-    @GetMapping("/FrmLogin")
+    @GetMapping("/loginInfo")
     public ResponseEntity<HashMap<String, Object>> loadLoginPage(
             HttpServletRequest request
             , HttpServletResponse response
@@ -105,7 +106,7 @@ public class FrmFnController {
         return ResponseEntity.ok(result);
     }
 
-    @GetMapping("/FrmIntro")
+    @DeleteMapping("/session")
     public ResponseEntity<HashMap<String, Object>> loadIntro(HttpServletRequest req
                           , HttpServletResponse res
                           , HttpSession session)

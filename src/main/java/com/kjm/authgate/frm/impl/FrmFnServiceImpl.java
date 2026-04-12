@@ -63,10 +63,10 @@ public class FrmFnServiceImpl implements FrmFnService {
         FrmFnInfoVO fnInfoVO = null;
         boolean serviceYn;
         //서비스 여부 조회
-        serviceYn = fnRepository.existsByFnNoAndFnNmAndServiceYn(frmInfoDTO.getFnNo(), frmInfoDTO.getFnNm(), "Y");
+        serviceYn = fnRepository.existsByFnNoAndServiceYn(frmInfoDTO.getFnNo(), "Y");
 
         if(serviceYn) {
-            FnInfo fnInfo = fnRepository.findByFnNoAndFnNmAndServiceYn(frmInfoDTO.getFnNo(), frmInfoDTO.getFnNm(), "Y");
+            FnInfo fnInfo = fnRepository.findByFnNoAndServiceYn(frmInfoDTO.getFnNo(), "Y");
 
             fnInfoVO = new FrmFnInfoVO.FnVOBuilder()
                     .setFnNo(fnInfo.getFnNo())
