@@ -9,7 +9,7 @@ public interface FnRepository extends JpaRepository<FnInfo, Long> {
 
     List<FnInfo> findByUseYn(String useYn);
 
-    boolean existsByFnNoAndFnNmAndServiceYn(Long fnNo, String fnNm, String serviceYn);
-    FnInfo findByFnNoAndFnNmAndServiceYn(Long fnNo, String fnNm, String serviceYn);
+    boolean existsByFnNoAndServiceYn(Long fnNo, String serviceYn);
+    FnInfo findByFnNoAndServiceYn(Long fnNo, String serviceYn);
     FnInfo findByFnNo(Long fnNo);
 }
