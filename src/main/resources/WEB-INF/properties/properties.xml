@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd" >
+<properties>
+    
+    <!-- Sms -->
+    <entry key="url.comm.smsSend">http://localhost/ga/comm/smsSendTest</entry>
+    
+    <entry key="gat.upload.dir.abl">D:/agt_abl/web/upload</entry>
+</properties>

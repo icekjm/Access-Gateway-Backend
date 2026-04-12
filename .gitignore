@@ -1,0 +1,106 @@
+############################################
+# Build / Output
+############################################
+target/
+out/
+
+############################################
+# Logs
+############################################
+*.log
+logs/
+log/
+*.out
+*.pid
+
+############################################
+# Temp / Generated
+############################################
+tmp/
+temp/
+generated/
+
+############################################
+# Upload / Storage (파일 업로드 기능 있을 경우)
+############################################
+uploads/
+storage/
+
+############################################
+# Environment / Secrets
+############################################
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+############################################
+# Spring Boot 설정 (개인 프로젝트 기준)
+############################################
+src/main/resources/application.properties
+src/main/resources/application-*.properties
+src/main/resources/application*.yml
+src/main/resources/application*.yaml
+
+############################################
+# IntelliJ IDEA
+############################################
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/dbnavigator.xml
+.idea/**/sonarlint/
+.idea/**/sonarIssues.xml
+.idea/**/aws.xml
+.idea/httpRequests
+
+*.iws
+*.iml
+*.ipr
+
+############################################
+# Java
+############################################
+*.class
+hs_err_pid*
+replay_pid*
+
+############################################
+# Package Files
+############################################
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ⚠️ 필요하면 주석 해제 (외부 jar 직접 관리할 때는 주의)
+# *.jar
+
+############################################
+# Maven Wrapper (사용 시 commit 권장)
+############################################
+# .mvn/wrapper/maven-wrapper.jar (commit 추천이라 ignore 안함)
+
+############################################
+# Windows
+############################################
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+############################################
+# ETC (다른 OS 대비용)
+############################################
+.DS_Store
