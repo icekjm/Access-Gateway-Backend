@@ -33,13 +33,13 @@ public class AuthController {
 
     @PostMapping("/cloudJoinAccess")
     public ResponseEntity<HashMap<String, Object>> cloudJoinAccess(
-            @Valid @RequestBody AuthJoinUserReqDTO frmJoinUserReqDTO
+            @Valid @RequestBody AuthJoinUserReqDTO authJoinUserReqDTO
     ) {
         HashMap<String, Object> result = new HashMap<>();
         AuthJoinUserResVO vo = null;
 
         // 추후 아래 동적으로 수정
-        vo = authService.joinAccessCloud(frmJoinUserReqDTO);
+        vo = authService.joinAccessCloud(authJoinUserReqDTO);
 
         result.put("success", true);
         result.put("userId", vo.getUserId());
