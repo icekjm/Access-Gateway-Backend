@@ -4,7 +4,6 @@ import com.kjm.authgate.app.util.CookieUtil;
 import com.kjm.authgate.exception.*;
 import com.kjm.authgate.frm.dto.FrmFnInfoDTO;
 import com.kjm.authgate.frm.entity.FnInfo;
-import com.kjm.authgate.frm.repository.CloudUserRepository;
 import com.kjm.authgate.frm.repository.FnRepository;
 import com.kjm.authgate.frm.service.FrmFnService;
 import com.kjm.authgate.frm.vo.FrmFnInfoVO;
@@ -12,7 +11,6 @@ import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,13 +22,9 @@ public class FrmFnServiceImpl implements FrmFnService {
     Logger logger = LoggerFactory.getLogger(FrmFnServiceImpl.class);
 
     private final FnRepository fnRepository;
-    private final CloudUserRepository cloudUserRepository;
-    private final PasswordEncoder passwordEncoder;
 
-    public FrmFnServiceImpl(FnRepository fnRepository, PasswordEncoder passwordEncoder, CloudUserRepository cloudUserRepository) {
+    public FrmFnServiceImpl(FnRepository fnRepository) {
         this.fnRepository = fnRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.cloudUserRepository = cloudUserRepository;
     }
 
     @Override

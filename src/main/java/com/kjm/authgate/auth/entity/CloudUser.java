@@ -2,12 +2,19 @@ package com.kjm.authgate.auth.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.*;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "tb_cloud_user_info")
+@EntityListeners(AuditingEntityListener.class)
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class CloudUser {
@@ -33,6 +40,14 @@ public class CloudUser {
 
     @Column(name = "apply_status")
     private String applyStatus;
+
+    @CreatedDate
+    @Column(name = "reg_dt", updatable = false)
+    private LocalDateTime regDt;
+
+    @LastModifiedDate
+    @Column(name = "chg_dt")
+    private LocalDateTime chgDt;
 
     @Builder
     public CloudUser(

@@ -16,7 +16,6 @@ import com.kjm.authgate.auth.vo.AuthJoinUserResVO;
 import com.kjm.authgate.exception.BadRequestException;
 import com.kjm.authgate.exception.ConflictException;
 import com.kjm.authgate.exception.InternalServerException;
-import com.kjm.authgate.frm.impl.FrmFnServiceImpl;
 import com.kjm.authgate.user.domain.Role;
 
 import io.jsonwebtoken.Claims;
@@ -86,7 +85,7 @@ public class AuthServiceImpl implements AuthService {
     private final RedisTemplate<String, String> redisTemplate;
     private final JavaMailSender mailSender;
 
-    Logger logger = LoggerFactory.getLogger(FrmFnServiceImpl.class);
+    Logger logger = LoggerFactory.getLogger(AuthServiceImpl.class);
 
     public PreTokenResponse preLogin(LoginRequest loginRequest) {
         Authentication auth = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getUserId(), loginRequest.getPassword()));
