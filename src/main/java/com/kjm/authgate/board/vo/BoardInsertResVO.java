@@ -7,10 +7,13 @@ import lombok.Getter;
 public class BoardInsertResVO {
 
     private final Long postNo;
+    private final String createdAt;
 
     @Builder
-    public BoardInsertResVO(Long postNo) {
+    public BoardInsertResVO(Long postNo, String createdAt) {
         this.postNo = postNo;
+        this.createdAt = createdAt;
+
     }
 
 
