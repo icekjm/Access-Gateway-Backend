@@ -1,3 +1,4 @@
+/*
 package com.kjm.authgate.config;
 
 import com.kjm.authgate.app.util.conn.DataSourceUtil;
@@ -122,3 +123,4 @@ public class MultiDataSourceConfig {
 
 
 }
+*/

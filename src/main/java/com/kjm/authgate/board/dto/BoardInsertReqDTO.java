@@ -1,6 +1,7 @@
 package com.kjm.authgate.board.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,7 +10,10 @@ import lombok.Setter;
 public class BoardInsertReqDTO {
 
     @NotBlank
-    private String fnNo;
+    private String userId;
+
+    @NotNull
+    private Long fnNo;
 
     @NotBlank
     private String title;

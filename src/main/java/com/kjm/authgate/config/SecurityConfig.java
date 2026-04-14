@@ -1,17 +1,14 @@
 package com.kjm.authgate.config;
 
-import com.kjm.authgate.auth.security.CustomUserDetailsService;
-import com.kjm.authgate.auth.security.JwtAuthenticationFilter;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.kjm.authgate.auth.security.JwtAuthenticationFilter;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.AuthenticationProvider;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -38,7 +35,9 @@ import java.util.Map;
 public class SecurityConfig {
 
     @Bean
-    public PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 
 //    @Bean
 //    public AuthenticationProvider authenticationProvider(CustomUserDetailsService userDetailsService) {
@@ -124,11 +123,11 @@ public class SecurityConfig {
     // ===============================
     @Bean
     @org.springframework.core.annotation.Order(2)
-    public SecurityFilterChain frmChain(
+    public SecurityFilterChain cmctChain(
             HttpSecurity http
     ) throws Exception {
 
-        http.securityMatcher("/frm/**", "/twofa/**");
+        http.securityMatcher("/frm/**", "/board/**");
 
         http
                 .csrf(csrf -> csrf.disable())
@@ -198,7 +197,7 @@ public class SecurityConfig {
     }
 
     private static String safeMsg(Exception e, String fallback) {
-        return (e != null && e.getMessage()!=null && !e.getMessage().isBlank()) ? e.getMessage() : fallback;
+        return (e != null && e.getMessage() != null && !e.getMessage().isBlank()) ? e.getMessage() : fallback;
     }
 
 }

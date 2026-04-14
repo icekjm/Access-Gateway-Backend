@@ -1,7 +1,9 @@
 package com.kjm.authgate.config;
 
+import com.kjm.authgate.app.util.conn.DataSourceUtil;
 import jakarta.persistence.EntityManagerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
@@ -24,10 +26,26 @@ import java.util.Map;
 )
 public class AuthDataSourceConfig {
 
-    /**
-     * authsys 전용 EntityManagerFactory.
-     * RoutingDataSource/세션 없이 dataSourceAuthsys 를 직접 사용함.
-     */
+    @Value("${spring.datasource.authsys.poolname}")
+    private String poolname;
+
+    @Value("${spring.datasource.authsys.jdbc}")
+    private String jdbc;
+
+    @Value("${spring.datasource.authsys.url}")
+    private String url;
+
+    @Value("${spring.datasource.authsys.username}")
+    private String username;
+
+    @Value("${spring.datasource.authsys.password}")
+    private String password;
+
+    @Bean
+    public DataSource dataSourceAuthsys() {
+        return DataSourceUtil.createDataSource(poolname, jdbc, url, username, password);
+    }
+
     @Bean
     public LocalContainerEntityManagerFactoryBean authEntityManagerFactory(
             @Qualifier("dataSourceAuthsys") DataSource dataSourceAuthsys
