@@ -13,13 +13,14 @@ PostgreSQL + JPA 기반으로 데이터 구조와 인증 아키텍처를 재설�
 
 ## 진행중인 작업
 
-2026-04-14 게시판 목록 조회 API QueryDSL 기반 동적 검색 + 페이징 구현
+없음
 
 ## 완료 작업
 
 2026-04-12 REST API 호출방식으로 변경(/frm)  
 2026-04-13 사용자, 게시판, 기능(서비스) 테이블에 대한 ERD 설계 및 관계 정의  
-2026-04-14 게시판 새 글 작성 API 개발 완료, RoutingDataSource 제거 → CmctDataSourceConfig / AuthDataSourceConfig 분리 직접 연결 방식으로 변경
+2026-04-14 게시판 새 글 작성 API 개발 완료, RoutingDataSource 제거 → CmctDataSourceConfig / AuthDataSourceConfig 분리 직접 연결 방식으로 변경  
+2026-04-15 QueryDSL 의존성 추가 및 게시판 목록 조회 API 완료 (동적 검색 + 페이징)
 
 ## 예정 작업
 
@@ -192,6 +193,7 @@ spring.jpa.open-in-view=
 - CORS: http://localhost:3000 허용 (개발 환경 기준)
 
   ---
+
 라이선스
 
 ./LICENSE 파일을 참고하세요.

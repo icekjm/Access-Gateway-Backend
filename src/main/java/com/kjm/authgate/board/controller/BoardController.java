@@ -1,15 +1,14 @@
 package com.kjm.authgate.board.controller;
 
 import com.kjm.authgate.board.dto.BoardInsertReqDTO;
+import com.kjm.authgate.board.dto.BoardSearchReqDTO;
 import com.kjm.authgate.board.service.BoardService;
 import com.kjm.authgate.board.vo.BoardInsertResVO;
+import com.kjm.authgate.board.vo.BoardListResVO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/board")
@@ -24,5 +23,17 @@ public class BoardController {
     ) {
         return ResponseEntity.ok(boardService.insertPost(boardInsertReqDTO));
     }
+
+    @GetMapping("/posts")
+    public ResponseEntity<BoardListResVO> getPosts(@ModelAttribute BoardSearchReqDTO dto) {
+
+        BoardListResVO vo = null;
+
+        vo = boardService.getPosts(dto);
+
+        return ResponseEntity.ok(vo);
+
+    }
+
 
 }
