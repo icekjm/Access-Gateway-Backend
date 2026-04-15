@@ -1,12 +1,13 @@
 package com.kjm.authgate.frm.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.kjm.authgate.board.entity.Board;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "tb_fn_info", schema = "cmct")
@@ -32,5 +33,9 @@ public class FnInfo {
 
     @Column(name = "logo_nm")
     private String logoNm;
+
+    @OneToMany(mappedBy = "fnInfo")
+    private List<Board> boards = new ArrayList<>();
+
 
 }

@@ -1,5 +1,6 @@
 package com.kjm.authgate.board.entity;
 
+import com.kjm.authgate.frm.entity.FnInfo;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -31,8 +32,9 @@ public class Board {
     @Column(name = "user_id")
     private String userId;
 
-    @Column(name = "fn_no")
-    private Long fnNo;
+    @ManyToOne
+    @JoinColumn(name = "fn_no")
+    private FnInfo fnInfo;
 
     @Column(name = "title")
     private String title;
@@ -50,21 +52,17 @@ public class Board {
 
     @Builder
     public Board(
-        Long postNo,
-        String userId,
-        Long fnNo,
-        String title,
-        String content,
-        LocalDateTime regDt,
-        LocalDateTime chgDt
+            Long postNo,
+            String userId,
+            FnInfo fnInfo,
+            String title,
+            String content
     ) {
         this.postNo = postNo;
         this.userId = userId;
-        this.fnNo = fnNo;
+        this.fnInfo = fnInfo;
         this.title = title;
         this.content = content;
-        this.regDt = regDt;
-        this.chgDt = chgDt;
     }
 
 }

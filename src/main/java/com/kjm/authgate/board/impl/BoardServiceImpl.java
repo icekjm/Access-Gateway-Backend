@@ -1,13 +1,18 @@
 package com.kjm.authgate.board.impl;
 
+import com.kjm.authgate.auth.entity.CloudUser;
 import com.kjm.authgate.auth.repository.AuthCloudUserRepository;
 import com.kjm.authgate.board.dto.BoardInsertReqDTO;
+import com.kjm.authgate.board.dto.BoardSearchReqDTO;
 import com.kjm.authgate.board.entity.Board;
 import com.kjm.authgate.board.repository.BoardRepository;
 import com.kjm.authgate.board.service.BoardService;
 import com.kjm.authgate.board.vo.BoardInsertResVO;
+import com.kjm.authgate.board.vo.BoardListItemVO;
+import com.kjm.authgate.board.vo.BoardListResVO;
 import com.kjm.authgate.exception.BadRequestException;
 import com.kjm.authgate.exception.InternalServerException;
+import com.kjm.authgate.frm.repository.FnRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
@@ -17,6 +22,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -25,6 +33,7 @@ public class BoardServiceImpl implements BoardService {
 
     private final BoardRepository boardRepository;
     private final AuthCloudUserRepository authCloudUserRepository;
+    private final FnRepository fnRepository;
 
     @Override
     @Transactional("cmctTransactionManager")
@@ -32,7 +41,7 @@ public class BoardServiceImpl implements BoardService {
 
         Board entity = Board.builder()
                 .userId(boardInsertReqDTO.getUserId())
-                .fnNo(boardInsertReqDTO.getFnNo())
+                .fnInfo(fnRepository.getReferenceById(boardInsertReqDTO.getFnNo()))
                 .title(boardInsertReqDTO.getTitle())
                 .content(boardInsertReqDTO.getContent())
                 .build();
@@ -50,6 +59,39 @@ public class BoardServiceImpl implements BoardService {
                 .postNo(entity.getPostNo())
                 .createdAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
                 .build();
+    }
+
+    @Override
+    @Transactional(value = "cmctTransactionManager", readOnly = true)
+    public BoardListResVO getPosts(BoardSearchReqDTO dto) {
+
+        //1.게시판과 기능테이블 조인하여 해당 게시글 가져오기
+        List<BoardListItemVO> postList = boardRepository.searchPosts(dto);
+        long totalCounts = boardRepository.countPosts(dto);
+
+        //2.유저별 신청상태 조회
+        if (!postList.isEmpty()) {
+
+            List<String> userIdList = postList.stream()
+                    .map(BoardListItemVO::getUserId)
+                    .distinct()
+                    .toList();
+
+            Map<String, String> applyStatusMap = authCloudUserRepository.findAllById(userIdList)
+                    .stream()
+                    .collect(Collectors.toMap(CloudUser::getUserId, CloudUser::getApplyStatus));
+
+            postList.forEach(post -> post.setApplyStatus(applyStatusMap.getOrDefault(post.getUserId(), "")));
+
+        }
+
+        return BoardListResVO.builder()
+                .postList(postList)
+                .totalCount(totalCounts)
+                .page(dto.getPage())
+                .pageSize(dto.getPageSize())
+                .build();
+
     }
 
 }
