@@ -20,7 +20,7 @@ PostgreSQL + JPA 기반으로 데이터 구조와 인증 아키텍처를 재설�
 2026-04-12 REST API 호출방식으로 변경(/frm)  
 2026-04-13 사용자, 게시판, 기능(서비스) 테이블에 대한 ERD 설계 및 관계 정의  
 2026-04-14 게시판 새 글 작성 API 개발 완료, RoutingDataSource 제거 → CmctDataSourceConfig / AuthDataSourceConfig 분리 직접 연결 방식으로 변경  
-2026-04-15 QueryDSL 의존성 추가 및 게시판 목록 조회 API 완료 (동적 검색 + 페이징)
+2026-04-15 QueryDSL 의존성 추가 및 게시판 목록 조회 API 완료 (동적 검색 + 페이징)  
 2026-04-21 ApplyStatus enum 추가 (WAITING/APPROVED/REJECTED → 한글 상태명으로 변환), 게시글 목록 조회 시 applyStatusNm enum 기반으로 세팅,
 
 ## 예정 작업
