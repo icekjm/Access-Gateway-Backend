@@ -17,6 +17,7 @@ public class BoardController {
 
     private final BoardService boardService;
 
+    //게시판 새 글 작성 기능
     @PostMapping("/posts")
     public ResponseEntity<BoardInsertResVO> insertPosts(
             @Valid @RequestBody BoardInsertReqDTO boardInsertReqDTO
@@ -24,6 +25,7 @@ public class BoardController {
         return ResponseEntity.ok(boardService.insertPost(boardInsertReqDTO));
     }
 
+    //게시판 화면 진입 시 게시글 조회 기능
     @GetMapping("/posts")
     public ResponseEntity<BoardListResVO> getPosts(@ModelAttribute BoardSearchReqDTO dto) {
 
@@ -34,6 +36,17 @@ public class BoardController {
         return ResponseEntity.ok(vo);
 
     }
+
+//    @GetMapping("/posts/{postNo}")
+//    public ResponseEntity<BoardListItemVO> getDetailPost(@PathVariable Long postNo) {
+//
+//        BoardListItemVO vo = null;
+//
+//        vo = boardService.getDetailPost(postNo);
+//
+//        return ResponseEntity.ok(vo);
+//
+//    }
 
 
 }

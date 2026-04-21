@@ -13,6 +13,7 @@ import com.kjm.authgate.board.vo.BoardListResVO;
 import com.kjm.authgate.exception.BadRequestException;
 import com.kjm.authgate.exception.InternalServerException;
 import com.kjm.authgate.frm.repository.FnRepository;
+import com.kjm.authgate.user.domain.ApplyStatus;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
@@ -81,7 +82,16 @@ public class BoardServiceImpl implements BoardService {
                     .stream()
                     .collect(Collectors.toMap(CloudUser::getUserId, CloudUser::getApplyStatus));
 
-            postList.forEach(post -> post.setApplyStatus(applyStatusMap.getOrDefault(post.getUserId(), "")));
+            //postList.forEach(post -> post.setApplyStatus(applyStatusMap.getOrDefault(post.getUserId(), "")));
+            postList.forEach(post -> {
+                String status = applyStatusMap.getOrDefault(post.getUserId(), "");
+                post.setApplyStatus(status);
+                try {
+                    post.setApplyStatusNm(ApplyStatus.valueOf(status).getApplyStatusNm());
+                } catch (IllegalArgumentException e) {
+                    post.setApplyStatusNm("");
+                }
+            });
 
         }
 
@@ -93,5 +103,20 @@ public class BoardServiceImpl implements BoardService {
                 .build();
 
     }
+
+//    @Override
+//    @Transactional(value = "cmctTransactionManager")
+//    public BoardListItemVO getDetailPost(Long postNo) {
+//
+//        Board board = boardRepository.findById(postNo)
+//                .orElseThrow(() -> new BadRequestException("존재하지 않는 게시글입니다."));
+//
+//
+//        String applyStat = authCloudUserRepository.findByUserId(board.getUserId())
+//                .orElseThrow(() -> new BadRequestException("작성자의 신청 상태를 불러올 수 없습니다.")).getApplyStatus();
+//
+//
+//    }
+
 
 }
