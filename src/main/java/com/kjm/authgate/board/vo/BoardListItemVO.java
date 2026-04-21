@@ -13,6 +13,7 @@ public class BoardListItemVO {
     private Long postNo;
     private String userId;
     private String applyStatus;
+    private String applyStatusNm;
     private Long fnNo;
     private String fnNm;
     private String title;

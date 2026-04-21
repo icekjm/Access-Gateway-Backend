@@ -10,4 +10,6 @@ public interface BoardService {
     BoardInsertResVO insertPost(BoardInsertReqDTO boardInsertReqDTO);
 
     BoardListResVO getPosts(BoardSearchReqDTO dto);
+
+//    BoardListItemVO getDetailPost(Long postNo);
 }
