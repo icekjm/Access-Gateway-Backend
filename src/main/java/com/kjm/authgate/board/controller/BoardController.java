@@ -3,6 +3,7 @@ package com.kjm.authgate.board.controller;
 import com.kjm.authgate.board.dto.BoardInsertReqDTO;
 import com.kjm.authgate.board.dto.BoardSearchReqDTO;
 import com.kjm.authgate.board.service.BoardService;
+import com.kjm.authgate.board.vo.BoardDetailResVO;
 import com.kjm.authgate.board.vo.BoardInsertResVO;
 import com.kjm.authgate.board.vo.BoardListResVO;
 import jakarta.validation.Valid;
@@ -37,16 +38,16 @@ public class BoardController {
 
     }
 
-//    @GetMapping("/posts/{postNo}")
-//    public ResponseEntity<BoardListItemVO> getDetailPost(@PathVariable Long postNo) {
-//
-//        BoardListItemVO vo = null;
-//
-//        vo = boardService.getDetailPost(postNo);
-//
-//        return ResponseEntity.ok(vo);
-//
-//    }
+    @GetMapping("/posts/{postNo}")
+    public ResponseEntity<BoardDetailResVO> getDetailPost(@PathVariable Long postNo) {
+
+        BoardDetailResVO vo = null;
+
+        vo = boardService.getDetailPost(postNo);
+
+        return ResponseEntity.ok(vo);
+
+    }
 
 
 }

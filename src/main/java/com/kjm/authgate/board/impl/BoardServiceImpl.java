@@ -7,6 +7,7 @@ import com.kjm.authgate.board.dto.BoardSearchReqDTO;
 import com.kjm.authgate.board.entity.Board;
 import com.kjm.authgate.board.repository.BoardRepository;
 import com.kjm.authgate.board.service.BoardService;
+import com.kjm.authgate.board.vo.BoardDetailResVO;
 import com.kjm.authgate.board.vo.BoardInsertResVO;
 import com.kjm.authgate.board.vo.BoardListItemVO;
 import com.kjm.authgate.board.vo.BoardListResVO;
@@ -104,19 +105,28 @@ public class BoardServiceImpl implements BoardService {
 
     }
 
-//    @Override
-//    @Transactional(value = "cmctTransactionManager")
-//    public BoardListItemVO getDetailPost(Long postNo) {
-//
-//        Board board = boardRepository.findById(postNo)
-//                .orElseThrow(() -> new BadRequestException("존재하지 않는 게시글입니다."));
-//
-//
-//        String applyStat = authCloudUserRepository.findByUserId(board.getUserId())
-//                .orElseThrow(() -> new BadRequestException("작성자의 신청 상태를 불러올 수 없습니다.")).getApplyStatus();
-//
-//
-//    }
+    @Override
+    @Transactional(value = "cmctTransactionManager")
+    public BoardDetailResVO getDetailPost(Long postNo) {
+
+        BoardDetailResVO vo = boardRepository.findDetailPost(postNo);
+        if (vo == null) throw new BadRequestException("존재하지 않는 게시글입니다.");
+
+        String applyStat = authCloudUserRepository.findByUserId(vo.getUserId())
+                .orElseThrow(() -> new BadRequestException("작성자의 신청 상태를 불러올 수 없습니다."))
+                .getApplyStatus();
+
+        vo.setApplyStatus(applyStat);
+
+        try {
+            vo.setApplyStatusNm(ApplyStatus.valueOf(applyStat).getApplyStatusNm());
+        } catch (IllegalArgumentException e) {
+            vo.setApplyStatusNm("");
+        }
+
+        return vo;
+
+    }
 
 
 }

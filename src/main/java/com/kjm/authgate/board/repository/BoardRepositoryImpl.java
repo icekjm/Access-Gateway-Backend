@@ -2,6 +2,7 @@ package com.kjm.authgate.board.repository;
 
 import com.kjm.authgate.board.dto.BoardSearchReqDTO;
 import com.kjm.authgate.board.entity.QBoard;
+import com.kjm.authgate.board.vo.BoardDetailResVO;
 import com.kjm.authgate.board.vo.BoardListItemVO;
 import com.kjm.authgate.frm.entity.QFnInfo;
 import com.querydsl.core.types.Projections;
@@ -63,9 +64,26 @@ public class BoardRepositoryImpl implements BoardRepositoryCustom {
                 .fetchOne();
 
         return count != null ? count : 0L;
-        
+
     }
 
+    @Override
+    public BoardDetailResVO findDetailPost(Long postNo) {
+        return queryFactory.select(Projections.fields(
+                        BoardDetailResVO.class,
+                        board.postNo,
+                        board.fnInfo.fnNm,
+                        board.title,
+                        board.content,
+                        board.userId,
+                        board.regDt
+                ))
+                .from(board)
+                .join(board.fnInfo, fnInfo)
+                .where(board.postNo.eq(postNo))
+                .fetchOne();
+
+    }
 
     private BooleanExpression searchCondition(String searchType, String searchValue) {
 
@@ -79,8 +97,6 @@ public class BoardRepositoryImpl implements BoardRepositoryCustom {
             case "writer" -> board.userId.containsIgnoreCase(searchValue);
             default -> null;
         };
-
-
     }
 
 }
