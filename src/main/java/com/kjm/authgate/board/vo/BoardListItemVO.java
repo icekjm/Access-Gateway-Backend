@@ -17,6 +17,5 @@ public class BoardListItemVO {
     private Long fnNo;
     private String fnNm;
     private String title;
-    private String content;
     private LocalDateTime regDt;
 }
